@@ -23,7 +23,7 @@ function sprintTaskGuide(task, guide, labels, sections, open = false) {
   return `<details class="task" id="task-${task.id}"${open ? ' open' : ''}><summary>
     <span class="task-id">${esc(task.id)}</span><div class="task-title">${esc(task.title)}
     <small>${esc(task.owner)} · ${esc(labels.stream)}</small>
-    <span class="schedule-tags"><span class="schedule-tag ${labels.optional ? 'later' : 'first'}">${esc(labels.scope)} · ${esc(labels.kind)} · ${task.weight} pts</span></span>
+    <span class="schedule-tags"><span class="schedule-tag ${labels.optional ? 'later' : 'first'}">${esc(labels.scope)} · ${esc(labels.kind)} · ${labels.estimate ? 'Estimated time · ' + esc(labels.estimate) : task.weight + ' pts'}</span></span>
     <span class="task-outside-brief"><span><b>To deliver</b> ${esc(task.deliverables.join(' · '))}</span></span></div>
     <div class="summary-status"><span class="label">${labels.optional ? 'Optional' : 'Planned'}</span></div></summary>
     <div class="task-body clarity-pilot" data-task-brief="${task.id}">

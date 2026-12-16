@@ -15,7 +15,7 @@ const sprintOne = {
 };
 
 const sprintOneTaskIds = new Set(sprintOne.packages.flatMap(([, ids]) => ids));
-const workPhaseOptions = [['', 'All tasks'], ['week', 'Prototype week · Sprint 00'], [sprintOne.id, sprintOne.title], [sprintTwo.id, sprintTwo.title]];
+const workPhaseOptions = [['', 'All tasks'], ['week', 'Prototype week · Sprint 00'], [sprintOne.id, sprintOne.title], [sprintTwo.id, sprintTwo.title], [sprintThree.id, sprintThree.title]];
 const prototypeCheckpointLabels = {first: '1 November delivery', second: '5 November delivery'};
 
 function sprintView() {
@@ -273,12 +273,13 @@ function sprintResponsibilityOverview(owner) {
 }
 
 function sprintWorkRoute(owner,role='both',id=sprintOne.id) {
-  return '#work/'+[id,owner,owner&&(id===sprintTwo.id||role!=='both')?role:''].filter(Boolean).join('-');
+  return '#work/'+[id,owner,owner&&(id!==sprintOne.id||role!=='both')?role:''].filter(Boolean).join('-');
 }
 
 const executionSprints = {
   [sprintOne.id]: { ...sprintOne, label: 'Sprint 01', route: '#sprint', count: sprintOneTaskIds.size, responsibility: sprintResponsibilityOverview },
-  [sprintTwo.id]: { ...sprintTwo, route: '#sprint-02', count: sprintTwoTasks.length, responsibility: sprintTwoResponsibility }
+  [sprintTwo.id]: { ...sprintTwo, route: '#sprint-02', count: sprintTwoTasks.length, responsibility: sprintTwoResponsibility },
+  [sprintThree.id]: { ...sprintThree, route: '#sprint-03', count: campaignTasks.length, responsibility: campaignOwner }
 };
 
 function getWorkSprint(id) {
@@ -286,8 +287,8 @@ function getWorkSprint(id) {
 }
 
 function parseSprintWorkRoute(sub) {
-  const match = sub.match(/^(sprint-0[12])(?:-(Shams|Amr|Mahrous|Hams|Omar)(?:-(owned|support|both))?)?$/);
+  const match = sub.match(/^(sprint-0[123])(?:-(Shams|Amr|Mahrous|Hams|Omar)(?:-(owned|support|both))?)?$/);
   if (!match) return null;
   const [, id, owner = '', role] = match;
-  return { id, owner, role: role || (id===sprintTwo.id && owner ? 'owned' : 'both') };
+  return { id, owner, role: role || (id!==sprintOne.id && owner ? 'owned' : 'both') };
 }
